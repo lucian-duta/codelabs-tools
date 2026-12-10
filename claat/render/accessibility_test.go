@@ -68,3 +68,14 @@ func TestHTMLTemplateAccessibilityAndPrivacy(t *testing.T) {
 		}
 	}
 }
+
+// Inline code that contains HTML must be shown as text, not inserted as markup.
+func TestInlineCodeIsEscaped(t *testing.T) {
+	var buf bytes.Buffer
+	hw := &htmlWriter{w: &buf}
+	hw.text(nodes.NewTextNode(nodes.NewTextNodeOptions{Value: `<a href="x">&`, Code: true}))
+	want := "<code>&lt;a href=&#34;x&#34;&gt;&amp;</code>"
+	if got := buf.String(); got != want {
+		t.Errorf("got %s, want %s", got, want)
+	}
+}

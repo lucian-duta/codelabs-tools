@@ -420,7 +420,7 @@ func TestText(t *testing.T) {
 				Value: "foo<bar",
 				Code:  true,
 			}),
-			out: "<code>foo<bar</code>",
+			out: "<code>foo&lt;bar</code>",
 		},
 		{
 			name: "Code{{",
