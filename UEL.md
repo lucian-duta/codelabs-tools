@@ -47,6 +47,8 @@ load the shared UI files from Google's CDN.
 - The documented `Positive` / `: text` info box syntax now works (Markdown definition
   lists were not enabled upstream).
 - `language` metadata field added.
+- Inline code is HTML-escaped. Upstream wrote it into the page unescaped, so `` `<h1>` ``
+  in a lab became a real heading and could break the page layout.
 - CI runs on `main`; tagged releases (`v*`) publish claat binaries for macOS (Apple
   Silicon and Intel), Windows and Linux.
 
