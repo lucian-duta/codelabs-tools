@@ -1,7 +1,9 @@
 name: Release claat
 
 # Push a tag such as v2.2.5-uel.1 to build claat for every platform and
-# attach the binaries to a GitHub release.
+# attach the binaries to a *draft* GitHub release. Drafts are only visible to
+# people with write access to this repo; publish one from the Releases page
+# when it should be public.
 on:
   push:
     tags: [ 'v*' ]
@@ -48,4 +50,5 @@ jobs:
         gh release create "$GITHUB_REF_NAME" claat/dist/* \
           --repo "$GITHUB_REPOSITORY" \
           --title "claat $GITHUB_REF_NAME" \
+          --draft \
           --notes "UEL build of claat. See UEL.md for what changed from upstream. Verify downloads with SHA256SUMS."

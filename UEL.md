@@ -55,7 +55,8 @@ load the shared UI files from Google's CDN.
 ### Get claat
 Download the binary for your platform from the
 [Releases](https://github.com/lucian-duta/codelabs-tools/releases) page and check it
-against `SHA256SUMS`. On macOS you may need to run `xattr -d com.apple.quarantine claat-darwin-arm64`
+against `SHA256SUMS`. Releases are created as drafts, visible only to people with write
+access to this repository, until someone publishes them. On macOS you may need to run `xattr -d com.apple.quarantine claat-darwin-arm64`
 once.
 
 Or build from source (Go 1.26+):
