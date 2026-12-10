@@ -12,10 +12,13 @@ distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
 WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 License for the specific language governing permissions and limitations under
 the License.
+
+Modified in 2026 for the University of East London fork
+(github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 -->
 
 <!doctype html>
-<html>
+<html lang="{{with .Meta.Lang}}{{.}}{{else}}en{{end}}">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -75,7 +78,7 @@ the License.
 
   </div><!-- codelab__toc -->
 
-  <script>
+  {{if or .GlobalGA .Meta.GA}}<script>
     (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
     (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
     m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
@@ -102,7 +105,7 @@ the License.
         ga('create', gaView, 'auto', {name: 'view'});
       }
     })();
-  </script>
+  </script>{{end}}
   <script src="{{.Prefix}}scripts/codelab.js" async></script>
 </body>
 </html>

@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 package gdoc
 
@@ -413,6 +416,8 @@ func metaTable(ds *docState) {
 			ds.clab.Feedback = s
 		case "analytics", "analytics_account", "google_analytics":
 			ds.clab.GA = s
+		case "language", "lang":
+			ds.clab.Lang = s
 		default:
 			// If not explicitly parsed, it might be a pass_metadata value.
 			if _, ok := ds.passMetadata[fieldName]; ok {

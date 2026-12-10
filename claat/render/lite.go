@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 package render
 
@@ -285,6 +288,10 @@ func (lw *liteWriter) grid(n *nodes.GridNode) *html.Node {
 					{Key: "rowspan", Val: strconv.Itoa(c.Rowspan)},
 				},
 			}
+			if c.Header {
+				td.Data = atom.Th.String()
+				td.Attr = append([]html.Attribute{{Key: "scope", Val: "col"}}, td.Attr...)
+			}
 			for _, cn := range c.Content.Nodes {
 				if hn := lw.htmlnode(cn); hn != nil {
 					td.AppendChild(hn)
@@ -393,6 +400,7 @@ func (lw *liteWriter) youtube(n *nodes.YouTubeNode) *html.Node {
 		Type: html.ElementNode,
 		Data: atom.Iframe.String(),
 		Attr: []html.Attribute{
+			{Key: "title", Val: "YouTube video"},
 			{Key: "src", Val: fmt.Sprintf("https://www.youtube.com/embed/%s?rel=0", n.VideoID)},
 			{Key: "allow", Val: "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"},
 			{Key: "allowfullscreen", Val: "1"},

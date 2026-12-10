@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 package gdoc
 
@@ -25,10 +28,10 @@ import (
 var (
 	// headerLevel maps HTML tags to their level in parser.HeaderNode.
 	headerLevel = map[atom.Atom]int{
-		atom.H2: 2,
-		atom.H3: 3,
-		atom.H4: 4,
-		atom.H5: 5,
+		atom.H2: 3,
+		atom.H3: 4,
+		atom.H4: 5,
+		atom.H5: 6,
 		atom.H6: 6,
 	}
 )

@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 // Package md implements a parser for CLaaT. It expects, as input, the output of running a Markdown file through
 // the Markdown processor.
@@ -57,6 +60,7 @@ const (
 	MetaTags                = "tags"
 	MetaSource              = "source"
 	MetaDuration            = "duration"
+	MetaLanguage            = "language"
 )
 
 const (
@@ -73,6 +77,9 @@ const (
 
 var (
 	importsTagRegexp           = regexp.MustCompile("^<<([^<>()]+.md)>>\\s*$")
+	// multilineButtonRegexp matches the documented multi-line button form,
+	// <button>\n  [Label](url)\n</button>, so it can be collapsed to one line.
+	multilineButtonRegexp      = regexp.MustCompile(`(?m)^([ \t]*)<button>[ \t]*\r?\n[ \t]*(\[[^\]\n]*\]\([^)\n]*\))[ \t]*\r?\n[ \t]*</button>[ \t]*$`)
 	convertedImportsDataPrefix = "__unsupported_import_zmcgv2epyv="
 	convertedImportsPrefix     = []byte("<!--" + convertedImportsDataPrefix)
 	convertedImportsSuffix     = []byte("-->")
@@ -233,7 +240,8 @@ func (ds *docState) appendNodes(nn ...nodes.Node) {
 // It takes a raw markdown bytes and outputs parsed xhtml in bytes.
 func renderToHTML(b []byte) ([]byte, error) {
 	b = convertImports(b)
-	gmParser := goldmark.New(goldmark.WithRendererOptions(gmhtml.WithUnsafe()), goldmark.WithExtensions(extension.Typographer, extension.Table))
+	b = multilineButtonRegexp.ReplaceAll(b, []byte("$1<button>$2</button>"))
+	gmParser := goldmark.New(goldmark.WithRendererOptions(gmhtml.WithUnsafe()), goldmark.WithExtensions(extension.Typographer, extension.Table, extension.DefinitionList))
 	var out bytes.Buffer
 	if err := gmParser.Convert(b, &out); err != nil {
 		panic(err)
@@ -449,6 +457,8 @@ func addMetadataToCodelab(m map[string]string, c *types.Codelab, opts parser.Opt
 		case MetaSource:
 			// Directly assign the source doc ID to the source field.
 			c.Source = v
+		case MetaLanguage, "lang":
+			c.Lang = v
 		case MetaDuration:
 			// Convert the duration to an integer and assign to the duration field.
 			duration, err := strconv.Atoi(v)
@@ -647,6 +657,7 @@ func tableRow(ds *docState) []*nodes.GridCell {
 		cell := &nodes.GridCell{
 			Colspan: cs,
 			Rowspan: rs,
+			Header:  td.DataAtom == atom.Th,
 			Content: nodes.NewListNode(nn...),
 		}
 		row = append(row, cell)

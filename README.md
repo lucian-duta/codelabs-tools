@@ -1,3 +1,7 @@
+> **University of East London fork.** Google archived the upstream project in 2025. This fork
+> fixes privacy and accessibility issues in `claat` for use in UEL teaching. Start with
+> [UEL.md](UEL.md).
+
 # Tools for authoring and serving codelabs
 
 Codelabs are interactive instructional tutorials, which can be authored in Google Docs

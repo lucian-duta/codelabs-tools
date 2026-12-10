@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 // Package types provide types for format-independent codelab data model.
 package types
@@ -36,6 +39,7 @@ type Meta struct {
 	Feedback   string            `json:"feedback,omitempty"` // Issues and bugs are sent here
 	GA         string            `json:"ga,omitempty"`       // Codelab-specific GA tracking ID
 	GA4        string            `json:"ga4,omitempty"`      // Codelab-specific GA4 tracking ID
+	Lang       string            `json:"lang,omitempty"`     // BCP 47 page language, e.g. "en-GB"; defaults to "en"
 	Extra      map[string]string `json:"extra,omitempty"`    // Extra metadata specified in pass_metadata
 
 	URL string `json:"url"` // Legacy ID; TODO: remove

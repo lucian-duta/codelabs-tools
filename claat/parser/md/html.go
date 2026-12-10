@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 package md
 
@@ -26,10 +29,10 @@ var (
 	// headerLevel maps HTML tags to their level in parser.HeaderNode.
 	// we -1 as H2 is a new step
 	headerLevel = map[atom.Atom]int{
-		atom.H3: 2,
-		atom.H4: 3,
-		atom.H5: 4,
-		atom.H6: 5,
+		atom.H3: 3,
+		atom.H4: 4,
+		atom.H5: 5,
+		atom.H6: 6,
 	}
 )
 

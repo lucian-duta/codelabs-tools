@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 package render
 
@@ -311,7 +314,7 @@ func (mw *mdWriter) survey(n *nodes.SurveyNode) {
 
 func (mw *mdWriter) header(n *nodes.HeaderNode) {
 	mw.newBlock()
-	mw.writeString(strings.Repeat("#", n.Level+1))
+	mw.writeString(strings.Repeat("#", n.Level))
 	mw.writeString(" ")
 	mw.write(n.Content.Nodes...)
 	if !mw.lineStart {
