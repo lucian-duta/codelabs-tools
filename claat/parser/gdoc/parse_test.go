@@ -460,7 +460,7 @@ func TestParseDoc(t *testing.T) {
 	para.MutateBlock(true)
 	content.Append(para)
 
-	h := nodes.NewHeaderNode(3, nodes.NewTextNode(nodes.NewTextNodeOptions{Value: "What you'll learn"}))
+	h := nodes.NewHeaderNode(4, nodes.NewTextNode(nodes.NewTextNodeOptions{Value: "What you'll learn"}))
 	h.MutateType(nodes.NodeHeaderCheck)
 	content.Append(h)
 	list := nodes.NewItemsListNode("", 0)
@@ -508,7 +508,7 @@ func TestParseDoc(t *testing.T) {
 	para.MutateBlock(true)
 	content.Append(para)
 
-	h = nodes.NewHeaderNode(3, nodes.NewURLNode(
+	h = nodes.NewHeaderNode(4, nodes.NewURLNode(
 		"http://host/file.java", nodes.NewTextNode(nodes.NewTextNodeOptions{Value: "a file"})))
 	content.Append(h)
 

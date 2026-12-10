@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 package render
 
@@ -19,6 +22,7 @@ import (
 	"fmt"
 	htmlTemplate "html/template"
 	"io"
+	"net/url"
 	"sort"
 	"strconv"
 	"strings"
@@ -306,6 +310,12 @@ func (hw *htmlWriter) grid(n *nodes.GridNode) {
 	for _, r := range n.Rows {
 		hw.writeString("<tr>")
 		for _, c := range r {
+			if c.Header {
+				hw.writeFmt(`<th scope="col" colspan="%d" rowspan="%d">`, c.Colspan, c.Rowspan)
+				hw.write(c.Content.Nodes...)
+				hw.writeString("</th>")
+				continue
+			}
 			hw.writeFmt(`<td colspan="%d" rowspan="%d">`, c.Colspan, c.Rowspan)
 			hw.write(c.Content.Nodes...)
 			hw.writeString("</td>")
@@ -350,12 +360,16 @@ func (hw *htmlWriter) header(n *nodes.HeaderNode) {
 }
 
 func (hw *htmlWriter) youtube(n *nodes.YouTubeNode) {
-	hw.writeFmt(`<iframe class="youtube-video" `+
+	hw.writeFmt(`<iframe class="youtube-video" title="YouTube video" `+
 		`src="https://www.youtube.com/embed/%s?rel=0" allow="accelerometer; `+
 		`autoplay; encrypted-media; gyroscope; picture-in-picture" `+
 		`allowfullscreen></iframe>`, n.VideoID)
 }
 
 func (hw *htmlWriter) iframe(n *nodes.IframeNode) {
-	hw.writeFmt(`<iframe class="embedded-iframe" src=%q></iframe>`, n.URL)
+	title := "Embedded content"
+	if u, err := url.Parse(n.URL); err == nil && u.Hostname() != "" {
+		title = "Embedded content from " + u.Hostname()
+	}
+	hw.writeFmt(`<iframe class="embedded-iframe" title=%q src=%q></iframe>`, title, n.URL)
 }

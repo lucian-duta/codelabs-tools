@@ -1,3 +1,6 @@
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
+
 package nodes
 
 // NewGridNode creates a new grid with optional content.
@@ -19,6 +22,7 @@ type GridNode struct {
 type GridCell struct {
 	Colspan int
 	Rowspan int
+	Header  bool // rendered as a <th> header cell
 	Content *ListNode
 }
 

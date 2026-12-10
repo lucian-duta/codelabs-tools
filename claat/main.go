@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified in 2026 for the University of East London fork
+// (github.com/lucian-duta/codelabs-tools). See UEL.md for the changes.
 
 // The claat command generates one or more codelabs from "source" documents,
 // specified as either Google Doc IDs or local markdown files.
@@ -44,7 +47,7 @@ var (
 	authToken    = flag.String("auth", "", "OAuth2 Bearer token; alternative credentials override.")
 	expenv       = flag.String("e", "web", "codelab environment")
 	extra        = flag.String("extra", "", "Additional arguments to pass to format templates. JSON object of string,string key values.")
-	globalGA     = flag.String("ga", "UA-49880327-14", "global Google Analytics account")
+	globalGA     = flag.String("ga", "", "global Google Analytics account (empty = no analytics)")
 	output       = flag.String("o", ".", "output directory or '-' for stdout")
 	passMetadata = flag.String("pass_metadata", "", "Metadata fields to pass through to the output. Comma-delimited list of field names.")
 	prefix       = flag.String("prefix", "https://storage.googleapis.com", "URL prefix for html format")

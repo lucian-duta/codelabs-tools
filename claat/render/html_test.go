@@ -1126,12 +1126,12 @@ func TestYouTube(t *testing.T) {
 		{
 			name:   "NonEmpty",
 			inNode: nodes.NewYouTubeNode("Mlk888FiI8A"),
-			out:    `<iframe class="youtube-video" src="https://www.youtube.com/embed/Mlk888FiI8A?rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`,
+			out:    `<iframe class="youtube-video" title="YouTube video" src="https://www.youtube.com/embed/Mlk888FiI8A?rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`,
 		},
 		{
 			name:   "Empty",
 			inNode: nodes.NewYouTubeNode(""),
-			out:    `<iframe class="youtube-video" src="https://www.youtube.com/embed/?rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`,
+			out:    `<iframe class="youtube-video" title="YouTube video" src="https://www.youtube.com/embed/?rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`,
 		},
 	}
 	for _, tc := range tests {
@@ -1156,17 +1156,17 @@ func TestIframe(t *testing.T) {
 		{
 			name:   "SomeText",
 			inNode: nodes.NewIframeNode("maps.google.com"),
-			out:    `<iframe class="embedded-iframe" src="maps.google.com"></iframe>`,
+			out:    `<iframe class="embedded-iframe" title="Embedded content" src="maps.google.com"></iframe>`,
 		},
 		{
 			name:   "Escape",
 			inNode: nodes.NewIframeNode("ma ps.google.com"),
-			out:    `<iframe class="embedded-iframe" src="ma ps.google.com"></iframe>`,
+			out:    `<iframe class="embedded-iframe" title="Embedded content" src="ma ps.google.com"></iframe>`,
 		},
 		{
 			name:   "Empty",
 			inNode: nodes.NewIframeNode(""),
-			out:    `<iframe class="embedded-iframe" src=""></iframe>`,
+			out:    `<iframe class="embedded-iframe" title="Embedded content" src=""></iframe>`,
 		},
 	}
 	for _, tc := range tests {
